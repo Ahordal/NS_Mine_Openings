@@ -1,0 +1,129 @@
+<!doctype html>
+
+<!-- 
+  ############################################################################
+  #  PROJECT: Nova Scotia Abandoned Mine Openings - Web Map                  #
+  #  COURSE:  CRTY1033 - Web Mapping                                         #
+  #  FILE:    index.html                                                     #
+  #  AUTHOR:  Alex Hordal                                                    #
+  #  DATE:    January 29, 2026                                               #
+  #  ----------------------------------------------------------------------  #
+  #  PURPOSE: This HTML document provides the structural layout for an       #
+  #  interactive web map displaying abandoned mine openings across Nova      # 
+  #  Scotia.                                                                 #               
+  ############################################################################ 
+  -->
+
+<html lang="en">
+
+<head>
+
+    <!-- Document metadata and external stylesheets -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords"
+        content="Nova Scotia, abandoned mine openings, GIS, web mapping, ArcGIS Maps SDK for JavaScript, ArcGIS JS API, spatial data, mining hazards, point clustering, interactive map, geospatial visualization, CRTY1033, Centre of Geographic Sciences" />
+    <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/3.3.3/calcite.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Nova Scotia Abandoned Mine Openings</title>
+</head>
+
+<body>
+
+    <!-- Introductory modal with project overview, navigation guidance, and disclaimer -->
+
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h1>Nova Scotia Abandoned Mine Openings</h1>
+
+            <p class="intro-text">
+                Explore historical abandoned mine openings across the province of Nova
+                Scotia, from the coal fields of
+               Cape Breton to the gold districts of the mainland.
+            </p>
+
+            <div class="map-guide">
+                <p>
+                    <strong>How to navigate:</strong> Use the search tool to find sites
+                    by <strong>mine name</strong>, <strong>shaft ID</strong>, or
+                    <strong>commodity</strong>.
+                </p>
+                <p>
+                    On the map, mines are grouped into <strong>clusters</strong>. The
+                    colour of each cluster identifies the
+                    <strong>most common commodity</strong> (such as Coal, Gold, or Iron)
+                    in that area. As you zoom in, these clusters will automatically
+                    resolve into individual mining nodes.
+                </p>
+                <p>
+                    Refer to the <strong>Legend</strong> on the bottom right to see
+                    which colours delineate specific commodities.
+                </p>
+                <p>
+                    Detailed records—including <strong>Opening Type</strong>,
+                    <strong>Land Ownership</strong>, and
+                    <strong>Hazard Degree</strong>—are available by clicking any
+                    mining node.
+                </p>
+            </div>
+
+            <div>
+                <p>
+                    <span class="data-source">Source:</span>
+                    <a href="https://novascotia.ca/natr/meb/download/dp010.asp"
+                    target="_blank" class="source-link" >Nova
+                        Scotia Abandoned Mine Openings Database</a>
+                </p>
+            </div>
+
+            <button id="closeButton">Explore Map</button>
+
+            <p class="disclaimer">
+                This map is produced as a portion of the requirements of the
+                <em>GIS: Cartography and Geovisualization</em> program of the Centre
+                of Geographic Sciences, NSCC, Lawrencetown, Nova Scotia. The product
+                is unedited, unverified, and intended for educational purposes only.
+            </p>
+            <p><a href="README.txt" target="_blank" class="readme">View Project README</a></p>
+        </div>
+    </div>
+
+    <!-- Main ArcGIS map container -->
+
+    <arcgis-map id="map" basemap="gray-vector">
+
+        <!-- Map interface widgets -->
+
+        <arcgis-search id="mine_search" slot="top-left" all-placeholder="Search Mine Openings"
+            include-default-sources-disabled></arcgis-search>
+        <arcgis-zoom slot="bottom-right"></arcgis-zoom>
+        <arcgis-expand slot="bottom-right">
+            <arcgis-legend legend-style="card"></arcgis-legend>
+        </arcgis-expand>
+        <arcgis-locate slot="top-left" scale="100000"></arcgis-locate>
+
+        <arcgis-compass slot="top-left"> </arcgis-compass>
+        <arcgis-popup slot="popup" alignment="bottom-right"></arcgis-popup>
+
+        <arcgis-scale-bar slot="bottom-left" bar-style="rule" unit="metric"></arcgis-scale-bar>
+    </arcgis-map>
+
+    <!--Load Calcite module-->
+<script type="module" src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"></script>
+    <!-- Load the ArcGIS Maps SDK for JavaScript from CDN -->
+
+    <script src="https://js.arcgis.com/4.34/"></script>
+
+    <!-- Load Map components from CDN-->
+
+    <script type="module" src="https://js.arcgis.com/4.34/map-components/"></script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
